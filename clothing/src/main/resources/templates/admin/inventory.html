@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Inventory</title>
+    <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+<h1>Inventory Management</h1>
+
+<table>
+    <thead>
+    <tr>
+        <th>Product</th>
+        <th>Stock</th>
+        <th>Update</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="product : ${products}">
+        <td th:text="${product.productname}"></td>
+        <td th:text="${product.stock}"></td>
+        <td>
+            <form th:action="@{/admin/inventory/{id}/update-stock(id=${product.productid})}" method="post">
+                <input type="number" name="stockQuantity" placeholder="New stock" required />
+                <button type="submit">Update</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

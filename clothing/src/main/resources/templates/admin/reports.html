@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Reports</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+<h1>Recent Reports</h1>
+
+<h2>Recent Orders</h2>
+<table>
+  <thead>
+  <tr>
+    <th>Order ID</th>
+    <th>User</th>
+    <th>Total</th>
+    <th>Status</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr th:each="order : ${recentOrders}">
+    <td th:text="${order.id}"></td>
+    <td th:text="${order.user.username}"></td>
+    <td th:text="${order.totalPrice}"></td>
+    <td th:text="${order.status}"></td>
+  </tr>
+  </tbody>
+</table>
+
+<h2>Recent Users</h2>
+<table>
+  <thead>
+  <tr>
+    <th>Username</th>
+    <th>Email</th>
+    <th>Joined</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr th:each="user : ${recentUsers}">
+    <td th:text="${user.username}"></td>
+    <td th:text="${user.email}"></td>
+    <td th:text="${user.createdAt}"></td>
+  </tr>
+  </tbody>
+</table>
+</body>
+</html>

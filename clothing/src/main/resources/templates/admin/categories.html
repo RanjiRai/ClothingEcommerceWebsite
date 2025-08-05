@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Categories - VibePulse Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0a0a, #1a1a1a);
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(17, 17, 17, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Anton', sans-serif;
+            font-size: 1.8rem;
+            color: #fff;
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+
+        .admin-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .admin-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #e91e63, #ff6b9d);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.1rem;
+        }
+
+        .back-btn {
+            color: #ccc;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .back-btn:hover {
+            color: #e91e63;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            font-family: 'Anton', sans-serif;
+            text-align: center;
+            margin-bottom: 3rem;
+            background: linear-gradient(45deg, #fff, #e91e63);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Add Category Form */
+        .add-category-section {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .form-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: #e91e63;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .add-form {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .form-input {
+            flex: 1;
+            min-width: 300px;
+            padding: 1rem 1.5rem;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #e91e63;
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 20px rgba(233, 30, 99, 0.2);
+        }
+
+        .form-input::placeholder {
+            color: #ccc;
+        }
+
+        .add-btn {
+            padding: 1rem 2rem;
+            background: linear-gradient(45deg, #4caf50, #66bb6a);
+            border: none;
+            border-radius: 15px;
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .add-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(76, 175, 80, 0.3);
+        }
+
+        /* Categories Table */
+        .categories-section {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+        }
+
+        .section-header {
+            padding: 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            color: #e91e63;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        .categories-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .categories-table th {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: #e91e63;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .categories-table td {
+            padding: 1.5rem 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            vertical-align: middle;
+        }
+
+        .categories-table tr:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .category-id {
+            font-weight: 700;
+            color: #e91e63;
+            font-size: 1.1rem;
+        }
+
+        .category-name {
+            font-weight: 600;
+            color: #fff;
+            font-size: 1.1rem;
+        }
+
+        .category-actions {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            border: none;
+        }
+
+        .btn-edit {
+            background: linear-gradient(45deg, #2196f3, #42a5f5);
+            color: #fff;
+        }
+
+        .btn-edit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(33, 150, 243, 0.3);
+        }
+
+        .btn-delete {
+            background: linear-gradient(45deg, #f44336, #ef5350);
+            color: #fff;
+        }
+
+        .btn-delete:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(244, 67, 54, 0.3);
+        }
+
+        /* Stats Cards */
+        .stats-section {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stats-title {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: #e91e63;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            background: rgba(233, 30, 99, 0.1);
+            border-color: #e91e63;
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #e91e63;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            color: #e91e63;
+            margin-bottom: 2rem;
+        }
+
+        .empty-state h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        .empty-state p {
+            color: #ccc;
+            margin-bottom: 2rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            .add-form {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .form-input {
+                min-width: auto;
+            }
+
+            .categories-table {
+                font-size: 0.9rem;
+            }
+
+            .categories-table th,
+            .categories-table td {
+                padding: 0.8rem 0.5rem;
+            }
+
+            .category-actions {
+                flex-direction: column;
+            }
+
+            .action-btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .add-category-section, .categories-section, .stats-section {
+            animation: fadeInUp 0.6s ease;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar">
+    <a href="/" class="logo">VIBEPULSE</a>
+    <div class="admin-info">
+        <div class="admin-avatar">
+            <i class="fas fa-user-shield"></i>
+        </div>
+        <span>Admin Panel</span>
+        <a th:href="@{/admin/admindash}" class="back-btn">
+            <i class="fas fa-arrow-left"></i>
+            Back to Dashboard
+        </a>
+    </div>
+</nav>
+
+<div class="container">
+    <h1 class="page-title">Manage Categories</h1>
+
+    <!-- Stats Section -->
+    <div class="stats-section">
+        <h3 class="stats-title">
+            <i class="fas fa-chart-bar"></i>
+            Category Statistics
+        </h3>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number" th:text="${#lists.size(categories)}">0</div>
+                <div class="stat-label">Total Categories</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" th:text="${totalProducts != null ? totalProducts : 0}">0</div>
+                <div class="stat-label">Total Products</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" th:text="${avgProductsPerCategory != null ? avgProductsPerCategory : 0}">0</div>
+                <div class="stat-label">Avg Products/Category</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Category Form -->
+    <div class="add-category-section">
+        <h2 class="form-title">
+            <i class="fas fa-plus-circle"></i>
+            Add New Category
+        </h2>
+        <form th:action="@{/admin/categories/add}" method="post" class="add-form">
+            <input type="text" name="categoryname" class="form-input"
+                   placeholder="Enter category name..." required>
+            <button type="submit" class="add-btn">
+                <i class="fas fa-plus"></i>
+                Add Category
+            </button>
+        </form>
+    </div>
+
+    <!-- Categories Table -->
+    <div class="categories-section">
+        <div class="section-header">
+            <h2 class="section-title">
+                <i class="fas fa-tags"></i>
+                Category List
+            </h2>
+        </div>
+
+        <div class="table-container">
+            <table class="categories-table" id="categoriesTable">
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Category Name</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="category : ${categories}" th:data-name="${category.categoryname}">
+                    <td>
+                        <div class="category-id">#<span th:text="${category.id}">1</span></div>
+                    </td>
+                    <td>
+                        <div class="category-name" th:text="${category.categoryname}">Category Name</div>
+                    </td>
+                    <td>
+                        <div class="category-actions">
+                            <button class="action-btn btn-edit"
+                                    onclick="editCategory(this)"
+                                    th:data-id="${category.id}"
+                                    th:data-name="${category.categoryname}">
+                                <i class="fas fa-edit"></i>
+                                Edit
+                            </button>
+                            <form th:action="@{/admin/categories/delete/{id}(id=${category.id})}" method="post" style="display:inline;">
+                                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                                <button type="submit" class="action-btn btn-delete"
+                                        onclick="return confirm('Are you sure you want to delete this category? This will also delete all products in this category.')">
+                                    <i class="fas fa-trash"></i>
+                                    Delete
+                                </button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Empty State -->
+    <div th:if="${#lists.isEmpty(categories)}" class="empty-state">
+        <i class="fas fa-tags"></i>
+        <h3>No Categories Found</h3>
+        <p>Start by adding your first category to organize your products.</p>
+    </div>
+</div>
+
+<script>
+    function editCategory(button) {
+        const categoryId = button.dataset.id;
+        const categoryName = button.dataset.name;
+        const newName = prompt('Enter new category name:', categoryName);
+
+        if (newName && newName.trim() !== '') {
+            // Create a form to submit the edit
+            const form = document.createElement('form');
+            form.method = 'POST';
+            form.action = `/admin/categories/edit/${categoryId}`;
+
+            const input = document.createElement('input');
+            input.type = 'hidden';
+            input.name = 'categoryname';
+            input.value = newName.trim();
+
+            const csrfToken = document.querySelector('input[name="_csrf"]').value;
+            const csrfInput = document.createElement('input');
+            csrfInput.type = 'hidden';
+            csrfInput.name = '_csrf';
+            csrfInput.value = csrfToken;
+
+            form.appendChild(input);
+            form.appendChild(csrfInput);
+            document.body.appendChild(form);
+            form.submit();
+        }
+    }
+
+    // Search functionality
+    function searchCategories(query) {
+        const rows = document.querySelectorAll('#categoriesTable tbody tr');
+        const searchTerm = query.toLowerCase();
+
+        rows.forEach(row => {
+            const categoryName = row.dataset.name.toLowerCase();
+            if (categoryName.includes(searchTerm)) {
+                row.style.display = '';
+            } else {
+                row.style.display = 'none';
+            }
+        });
+    }
+</script>
+</body>
+</html>

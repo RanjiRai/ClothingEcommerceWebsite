@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Analytics</title>
+    <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+<h1>Sales Analytics</h1>
+
+<h2>Product Sales</h2>
+<table>
+    <thead>
+    <tr>
+        <th>Product</th>
+        <th>Total Sold</th>
+        <th>Total Revenue</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="entry : ${productData}">
+        <td th:text="${entry.productName}"></td>
+        <td th:text="${entry.quantitySold}"></td>
+        <td th:text="${entry.revenue}"></td>
+    </tr>
+    </tbody>
+</table>
+
+<h2>User Growth</h2>
+<div th:each="user : ${userData}">
+    <p th:text="'Date: ' + ${user.date} + ' | New Users: ' + ${user.newUsers}"></p>
+</div>
+
+<h2>Sales Trends</h2>
+<div th:each="sale : ${salesData}">
+    <p th:text="'Month: ' + ${sale.month} + ' | Sales: ' + ${sale.totalSales}"></p>
+</div>
+</body>
+</html>

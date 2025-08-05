@@ -1,0 +1,55 @@
+clothing/
+├── src/
+│   ├── main/
+│   │   ├── java/
+│   │   │   └── com/
+│   │   │       └── example/
+│   │   │           └── clothing/
+│   │   │               ├── config/
+│   │   │               │   └── SecurityConfig.java
+│   │   │               ├── controller/
+│   │   │               │   ├── AdminController.java
+│   │   │               │   ├── ProductController.java
+│   │   │               │   ├── OrderController.java
+│   │   │               │   └── UserController.java
+│   │   │               ├── dto/
+│   │   │               │   └── (Optional: DTOs for request/response)
+│   │   │               ├── entity/
+│   │   │               │   ├── User.java
+│   │   │               │   ├── Role.java
+│   │   │               │   ├── Product.java
+│   │   │               │   ├── Category.java
+│   │   │               │   ├── Order.java
+│   │   │               │   └── OrderItem.java
+│   │   │               ├── repository/
+│   │   │               │   ├── UserRepository.java
+│   │   │               │   ├── RoleRepository.java
+│   │   │               │   ├── ProductRepository.java
+│   │   │               │   ├── CategoryRepository.java
+│   │   │               │   ├── OrderRepository.java
+│   │   │               │   └── OrderItemRepository.java
+│   │   │               ├── service/
+│   │   │               │   ├── UserService.java
+│   │   │               │   ├── ProductService.java
+│   │   │               │   ├── OrderService.java
+│   │   │               │   └── AdminService.java
+│   │   │               └── ClothingApplication.java
+│   │   └── resources/
+│   │       ├── static/
+│   │       │   ├── css/
+│   │       │   ├── js/
+│   │       │   └── images/
+│   │       ├── templates/
+│   │       │   ├── home.html
+│   │       │   ├── login.html
+│   │       │   ├── register.html
+│   │       │   ├── products.html
+│   │       │   ├── cart.html
+│   │       │   ├── order-summary.html
+│   │       │   └── admin/
+│   │       │       ├── dashboard.html
+│   │       │       └── product-management.html
+│   │       ├── application.properties
+│   │       └── data.sql (optional for sample data)
+├── pom.xml
+└── README.md

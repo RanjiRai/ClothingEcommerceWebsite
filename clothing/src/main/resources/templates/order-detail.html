@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Details - VibePulse</title>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0a0a, #1a1a1a);
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(17, 17, 17, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Anton', sans-serif;
+            font-size: 1.8rem;
+            color: #fff;
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+
+        .back-btn {
+            color: #ccc;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .back-btn:hover {
+            color: #e91e63;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            font-family: 'Anton', sans-serif;
+            text-align: center;
+            margin-bottom: 3rem;
+            background: linear-gradient(45deg, #fff, #e91e63);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Order Header */
+        .order-header {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .order-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .order-info h3 {
+            color: #e91e63;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .order-info p {
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+
+        .order-info strong {
+            color: #fff;
+        }
+
+        /* Status Badge */
+        .status-badge {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-align: center;
+            display: inline-block;
+        }
+
+        .status-pending {
+            background: rgba(255, 193, 7, 0.2);
+            color: #ffc107;
+        }
+
+        .status-confirmed {
+            background: rgba(76, 175, 80, 0.2);
+            color: #4caf50;
+        }
+
+        .status-processing {
+            background: rgba(33, 150, 243, 0.2);
+            color: #2196f3;
+        }
+
+        .status-shipped {
+            background: rgba(156, 39, 176, 0.2);
+            color: #9c27b0;
+        }
+
+        .status-completed {
+            background: rgba(76, 175, 80, 0.2);
+            color: #4caf50;
+        }
+
+        .status-cancelled {
+            background: rgba(244, 67, 54, 0.2);
+            color: #f44336;
+        }
+
+        /* Order Items */
+        .order-items-section {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: #e91e63;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .order-item {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .item-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 10px;
+            object-fit: cover;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .item-details {
+            flex: 1;
+        }
+
+        .item-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 0.3rem;
+        }
+
+        .item-info {
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+
+        .item-price {
+            font-weight: 600;
+            color: #e91e63;
+            font-size: 1.1rem;
+        }
+
+        /* Order Summary */
+        .order-summary {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding: 0.5rem 0;
+        }
+
+        .summary-row.total {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 1rem;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #e91e63;
+        }
+
+        /* Tracking Section */
+        .tracking-section {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .tracking-number {
+            background: rgba(233, 30, 99, 0.1);
+            border: 1px solid rgba(233, 30, 99, 0.3);
+            padding: 1rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+        }
+
+        .tracking-number strong {
+            color: #e91e63;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            padding: 1rem 2rem;
+            border-radius: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #2196f3, #42a5f5);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(33, 150, 243, 0.3);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background: linear-gradient(45deg, #f44336, #ef5350);
+            color: #fff;
+        }
+
+        .btn-danger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(244, 67, 54, 0.3);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            .order-header {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .order-item {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .action-btn {
+                justify-content: center;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .order-header, .order-items-section, .order-summary, .tracking-section {
+            animation: fadeInUp 0.6s ease;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="/" class="logo">VIBEPULSE</a>
+        <a href="/orders" class="back-btn">
+            <i class="fas fa-arrow-left"></i>
+            Back to Orders
+        </a>
+    </nav>
+
+    <div class="container">
+        <h1 class="page-title">Order Details</h1>
+
+        <!-- Order Header -->
+        <div class="order-header">
+            <div class="order-info">
+                <h3><i class="fas fa-shopping-bag"></i> Order Information</h3>
+                <p><strong>Order ID:</strong> #<span th:text="${order.id}">1</span></p>
+                <p><strong>Date:</strong> <span th:text="${#temporals.format(order.orderDate, 'dd MMM yyyy, HH:mm')}">01 Jan 2025, 12:00</span></p>
+                <p><strong>Status:</strong> 
+                    <span th:text="${order.status}" 
+                          th:class="${'status-badge ' + (order.status == 'PENDING' ? 'status-pending' : (order.status == 'CONFIRMED' ? 'status-confirmed' : (order.status == 'PROCESSING' ? 'status-processing' : (order.status == 'SHIPPED' ? 'status-shipped' : (order.status == 'COMPLETED' ? 'status-completed' : 'status-cancelled')))))}">
+                        PENDING
+                    </span>
+                </p>
+            </div>
+
+            <div class="order-info">
+                <h3><i class="fas fa-user"></i> Customer Information</h3>
+                <p><strong>Name:</strong> <span th:text="${order.user.displayName}">Customer Name</span></p>
+                <p><strong>Email:</strong> <span th:text="${order.user.email}">customer@email.com</span></p>
+                <p><strong>Phone:</strong> <span th:text="${order.user.phoneNumber != null ? order.user.phoneNumber : 'Not provided'}">Not provided</span></p>
+            </div>
+
+            <div class="order-info">
+                <h3><i class="fas fa-map-marker-alt"></i> Shipping Information</h3>
+                <p><strong>Address:</strong> <span th:text="${order.shippingAddress}">Shipping Address</span></p>
+                <p><strong>Name:</strong> <span th:text="${order.shippingName}">Shipping Name</span></p>
+                <p><strong>Phone:</strong> <span th:text="${order.shippingPhone != null ? order.shippingPhone : 'Not provided'}">Not provided</span></p>
+            </div>
+        </div>
+
+        <!-- Order Items -->
+        <div class="order-items-section">
+            <h2 class="section-title">
+                <i class="fas fa-box"></i>
+                Order Items
+            </h2>
+            <div class="order-item" th:each="item : ${order.items}">
+                <img th:src="${item.product.imageUrl != null ? item.product.imageUrl : '/images/sample-product.png'}" 
+                     alt="Product" class="item-image">
+                <div class="item-details">
+                    <div class="item-name" th:text="${item.product.name}">Product Name</div>
+                    <div class="item-info">
+                        Quantity: <span th:text="${item.quantity}">1</span> × 
+                        NRP. <span th:text="${#numbers.formatDecimal(item.priceAtPurchase, 1, 2)}">0.00</span>
+                    </div>
+                </div>
+                <div class="item-price">
+                    NRP. <span th:text="${#numbers.formatDecimal(item.quantity * item.priceAtPurchase, 1, 2)}">0.00</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Order Summary -->
+        <div class="order-summary">
+            <h2 class="section-title">
+                <i class="fas fa-calculator"></i>
+                Order Summary
+            </h2>
+            <div class="summary-row">
+                <span>Subtotal:</span>
+                <span>NRP. <span th:text="${#numbers.formatDecimal(order.totalPrice, 1, 2)}">0.00</span></span>
+            </div>
+            <div class="summary-row">
+                <span>Shipping:</span>
+                <span>Free</span>
+            </div>
+            <div class="summary-row total">
+                <span>Total:</span>
+                <span>NRP. <span th:text="${#numbers.formatDecimal(order.totalPrice, 1, 2)}">0.00</span></span>
+            </div>
+        </div>
+
+        <!-- Tracking Information -->
+        <div class="tracking-section" th:if="${order.trackingNumber != null}">
+            <h2 class="section-title">
+                <i class="fas fa-truck"></i>
+                Tracking Information
+            </h2>
+            <div class="tracking-number">
+                <strong>Tracking Number:</strong> <span th:text="${order.trackingNumber}">TRK123456789</span>
+            </div>
+            <p style="margin-top: 1rem; color: #ccc;">
+                You can track your package using the tracking number above on our shipping partner's website.
+            </p>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+            <a href="/orders" class="action-btn btn-secondary">
+                <i class="fas fa-list"></i>
+                Back to Orders
+            </a>
+            
+            <a th:href="@{/orders/{id}/track(id=${order.id})}" class="action-btn btn-primary" th:if="${order.trackingNumber != null}">
+                <i class="fas fa-search"></i>
+                Track Package
+            </a>
+            
+            <form th:action="@{/orders/{id}/cancel(id=${order.id})}" method="post" style="display:inline;" 
+                  th:if="${order.status == 'PENDING' || order.status == 'CONFIRMED'}">
+                <button type="submit" class="action-btn btn-danger" 
+                        onclick="return confirm('Are you sure you want to cancel this order?')">
+                    <i class="fas fa-times"></i>
+                    Cancel Order
+                </button>
+            </form>
+            
+            <a href="/" class="action-btn btn-secondary">
+                <i class="fas fa-home"></i>
+                Continue Shopping
+            </a>
+        </div>
+    </div>
+</body>
+</html>

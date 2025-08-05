@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Product - VibePulse Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0a0a, #1a1a1a);
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(17, 17, 17, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Anton', sans-serif;
+            font-size: 1.8rem;
+            color: #fff;
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+
+        .back-btn {
+            color: #ccc;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .back-btn:hover {
+            color: #e91e63;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            font-family: 'Anton', sans-serif;
+            text-align: center;
+            margin-bottom: 3rem;
+            background: linear-gradient(45deg, #fff, #e91e63);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Form Section */
+        .form-section {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 3rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .form-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(233, 30, 99, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .form-section:hover::before {
+            left: 100%;
+        }
+
+        .form-title {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            color: #e91e63;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+            color: #ccc;
+            font-size: 1rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #e91e63;
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 20px rgba(233, 30, 99, 0.2);
+        }
+
+        .form-input::placeholder {
+            color: #ccc;
+        }
+
+        .form-select {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .form-select:focus {
+            outline: none;
+            border-color: #e91e63;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .form-select option {
+            background: #1a1a1a;
+            color: #fff;
+        }
+
+        .form-textarea {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            resize: vertical;
+            min-height: 120px;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .form-textarea:focus {
+            outline: none;
+            border-color: #e91e63;
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 20px rgba(233, 30, 99, 0.2);
+        }
+
+        .form-textarea::placeholder {
+            color: #ccc;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .form-checkbox input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #e91e63;
+        }
+
+        /* Submit Button */
+        .submit-btn {
+            width: 100%;
+            padding: 1.2rem;
+            background: linear-gradient(45deg, #4caf50, #66bb6a);
+            border: none;
+            border-radius: 15px;
+            color: #fff;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(76, 175, 80, 0.3);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Image Preview */
+        .image-preview {
+            margin-top: 1rem;
+            text-align: center;
+        }
+
+        .preview-image {
+            max-width: 200px;
+            max-height: 200px;
+            border-radius: 10px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            display: none;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            .form-section {
+                padding: 2rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-section {
+            animation: fadeInUp 0.6s ease;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="/" class="logo">VIBEPULSE</a>
+        <a th:href="@{/products/admin}" class="back-btn">
+            <i class="fas fa-arrow-left"></i>
+            Back to Products
+        </a>
+    </nav>
+
+    <div class="container">
+        <h1 class="page-title">Add New Product</h1>
+
+        <div class="form-section">
+            <h2 class="form-title">
+                <i class="fas fa-plus-circle"></i>
+                Product Information
+            </h2>
+
+            <form th:action="@{/products/admin/add}" method="post" th:object="${product}">
+                <!-- Basic Information -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Product Name *</label>
+                        <input type="text" th:field="*{name}" class="form-input" placeholder="Enter product name" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">SKU</label>
+                        <input type="text" th:field="*{sku}" class="form-input" placeholder="Enter SKU (optional)">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Price (NRP) *</label>
+                        <input type="number" th:field="*{price}" class="form-input" placeholder="0.00" step="0.01" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Stock Quantity *</label>
+                        <input type="number" th:field="*{stockQuantity}" class="form-input" placeholder="0" min="0" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Category *</label>
+                    <select name="categoryId" class="form-select" required>
+                        <option value="">Select a category</option>
+                        <option th:each="category : ${categories}" 
+                                th:value="${category.id}" 
+                                th:text="${category.categoryname}">Category</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Description *</label>
+                    <textarea th:field="*{description}" class="form-textarea" 
+                              placeholder="Enter product description..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Image URL</label>
+                    <input type="url" th:field="*{imageUrl}" class="form-input" 
+                           placeholder="https://example.com/image.jpg" 
+                           onchange="previewImage(this.value)">
+                    <div class="image-preview">
+                        <img id="previewImage" class="preview-image" alt="Product Preview">
+                    </div>
+                </div>
+
+                <!-- Additional Information -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Brand</label>
+                        <input type="text" th:field="*{brand}" class="form-input" placeholder="Enter brand name">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Material</label>
+                        <input type="text" th:field="*{material}" class="form-input" placeholder="e.g., Cotton, Polyester">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Weight (grams)</label>
+                        <input type="number" th:field="*{weightGrams}" class="form-input" placeholder="0" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Dimensions (LxWxH cm)</label>
+                        <input type="text" th:field="*{dimensions}" class="form-input" placeholder="e.g., 30x20x5">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Care Instructions</label>
+                    <textarea th:field="*{careInstructions}" class="form-textarea" 
+                              placeholder="Enter care instructions..."></textarea>
+                </div>
+
+                <!-- Pricing Options -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Discount Percentage (%)</label>
+                        <input type="number" th:field="*{discountPercentage}" class="form-input" placeholder="0" min="0" max="100">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Discount Price (NRP)</label>
+                        <input type="number" th:field="*{discountPrice}" class="form-input" placeholder="0.00" step="0.01" min="0">
+                    </div>
+                </div>
+
+                <!-- Product Options -->
+                <div class="form-group">
+                    <div class="form-checkbox">
+                        <input type="checkbox" th:field="*{featured}" id="featured">
+                        <label for="featured">Featured Product</label>
+                    </div>
+                    <div class="form-checkbox">
+                        <input type="checkbox" th:field="*{isActive}" id="active" checked>
+                        <label for="active">Active Product</label>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-plus"></i>
+                    Add Product
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function previewImage(url) {
+            const preview = document.getElementById('previewImage');
+            if (url) {
+                preview.src = url;
+                preview.style.display = 'block';
+            } else {
+                preview.style.display = 'none';
+            }
+        }
+
+        // Auto-calculate discount price when discount percentage changes
+        document.querySelector('input[name="discountPercentage"]').addEventListener('input', function() {
+            const price = parseFloat(document.querySelector('input[name="price"]').value) || 0;
+            const discountPercent = parseFloat(this.value) || 0;
+            const discountPrice = price - (price * discountPercent / 100);
+            document.querySelector('input[name="discountPrice"]').value = discountPrice.toFixed(2);
+        });
+
+        // Form validation
+        document.querySelector('form').addEventListener('submit', function(e) {
+            const name = document.querySelector('input[name="name"]').value.trim();
+            const price = document.querySelector('input[name="price"]').value;
+            const category = document.querySelector('select[name="categoryId"]').value;
+            const description = document.querySelector('textarea[name="description"]').value.trim();
+            const stockQuantity = document.querySelector('input[name="stockQuantity"]').value;
+
+            if (!name || !price || !category || !description || !stockQuantity) {
+                e.preventDefault();
+                alert('Please fill in all required fields.');
+                return false;
+            }
+
+            if (parseFloat(price) <= 0) {
+                e.preventDefault();
+                alert('Price must be greater than 0.');
+                return false;
+            }
+
+            if (parseInt(stockQuantity) < 0) {
+                e.preventDefault();
+                alert('Stock quantity cannot be negative.');
+                return false;
+            }
+        });
+    </script>
+</body>
+</html>
